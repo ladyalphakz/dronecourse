@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
+import { useI18n } from '../../i18n'
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -19,6 +20,7 @@ export function ProtectedPdfViewer({
   description
 }: ProtectedPdfViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const { t } = useI18n()
 
   const [pageNumber, setPageNumber] = useState(1)
   const [numPages, setNumPages] = useState(0)
@@ -74,7 +76,7 @@ export function ProtectedPdfViewer({
         </div>
 
         <span className="protected-pdf-status">
-          Тек қарау режимі
+          {t('pdf.viewOnly')}
         </span>
       </div>
 
@@ -83,12 +85,12 @@ export function ProtectedPdfViewer({
           file={url}
           loading={
             <div className="protected-pdf-loading">
-              Презентация жүктелуде...
+              {t('pdf.loading')}
             </div>
           }
           error={
             <div className="protected-pdf-loading">
-              PDF презентациясын ашу мүмкін болмады.
+              {t('pdf.error')}
             </div>
           }
           onLoadSuccess={({ numPages }) => {
@@ -104,7 +106,7 @@ export function ProtectedPdfViewer({
               width={viewerWidth}
               renderTextLayer={false}
               renderAnnotationLayer={false}
-              loading="Слайд ашылуда..."
+              loading={t('pdf.slideLoading')}
             />
 
             <div
@@ -112,7 +114,7 @@ export function ProtectedPdfViewer({
               aria-hidden="true"
             >
               <div>© IDSAI DRONE CENTER</div>
-              <small>ОҚУ МАТЕРИАЛЫ</small>
+              <small>{t('pdf.watermark')}</small>
             </div>
           </div>
         </Document>
@@ -124,7 +126,7 @@ export function ProtectedPdfViewer({
           onClick={previousPage}
           disabled={pageNumber <= 1}
         >
-          ← Алдыңғы
+          {t('pdf.prev')}
         </button>
 
         <div className="protected-pdf-counter">
@@ -138,7 +140,7 @@ export function ProtectedPdfViewer({
           onClick={nextPage}
           disabled={numPages === 0 || pageNumber >= numPages}
         >
-          Келесі →
+          {t('pdf.next')}
         </button>
       </div>
 
@@ -149,9 +151,7 @@ export function ProtectedPdfViewer({
       )}
 
       <div className="protected-pdf-notice">
-        © IDSAI Drone Center. Авторлық құқық қорғалған.
-        Материал оқу мақсатында қарауға арналған.
-        Автордың рұқсатынсыз таратуға болмайды.
+        {t('pdf.notice')}
       </div>
     </div>
   )

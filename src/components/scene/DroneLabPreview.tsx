@@ -6,9 +6,11 @@ import { DroneModel } from './DroneModel'
 import { RotateCcw, Move3D, Gauge, Play, Pause } from 'lucide-react'
 import { useIntersection } from '../../hooks/useIntersection'
 import { useMotionPreferences } from '../../hooks/useMotionPreferences'
+import { useI18n } from '../../i18n'
 
 export function DroneLabPreview() {
   const [rotorSpeed, setRotorSpeed] = useState(55)
+  const { t } = useI18n()
   const [running, setRunning] = useState(true)
   const [webgl, setWebgl] = useState(true)
   const controlRef = useRef<ComponentRef<typeof OrbitControls>>(null)
@@ -27,7 +29,7 @@ export function DroneLabPreview() {
       <div className="lab-viewport">
         <div className="lab-float-label"><span className="pulsing-dot" /> INTERACTIVE MODEL · 01</div>
         {webgl ? (
-          <Suspense fallback={<div className="viewer-loading">3D модель жүктелуде...</div>}>
+          <Suspense fallback={<div className="viewer-loading">{t('lab.loading')}</div>}>
             <Canvas dpr={[1, 1.7]} frameloop={visible && !reduced ? 'always' : 'demand'}
               camera={{ position: [4.5, 3.3, 5.8], fov: 43 }}
               gl={{ antialias: true, alpha: true }} style={{ background: 'transparent' }}>
@@ -40,24 +42,24 @@ export function DroneLabPreview() {
                 minDistance={4.1} maxDistance={11} minPolarAngle={.2} maxPolarAngle={Math.PI * .76} />
             </Canvas>
           </Suspense>
-        ) : <div className="viewer-loading">Бұл құрылғыда WebGL қолжетімсіз.</div>}
-        <div className="lab-viewport-caption"><Move3D size={14} /> Модельді айналдыру үшін тінтуірмен сүйреңіз</div>
+        ) : <div className="viewer-loading">{t('lab.noWebgl')}</div>}
+        <div className="lab-viewport-caption"><Move3D size={14} /> {t('lab.drag')}</div>
       </div>
       <div className="lab-sidebar">
-        <div className="lab-sidebar-kicker">ВИРТУАЛДЫ ЗЕРТХАНА</div>
-        <h3>Квадрокоптердің 3D құрылысы</h3>
-        <p>Модельді айналдырып зерттеңіз. Винттердің жұмысын бақылап, айналу жылдамдығын өзгертіңіз.</p>
-        <div className="lab-param-header"><span><Gauge size={17} /> Винт жылдамдығы</span><strong>{rotorSpeed}%</strong></div>
-        <input aria-label="Винттердің айналу жылдамдығы" className="lab-range" type="range" min="0" max="100"
+        <div className="lab-sidebar-kicker">{t('lab.kicker')}</div>
+        <h3>{t('lab.title')}</h3>
+        <p>{t('lab.text')}</p>
+        <div className="lab-param-header"><span><Gauge size={17} /> {t('lab.speed')}</span><strong>{rotorSpeed}%</strong></div>
+        <input aria-label={t('lab.speedAria')} className="lab-range" type="range" min="0" max="100"
           value={rotorSpeed} onChange={(event) => setRotorSpeed(Number(event.target.value))} />
         <div className="lab-ends"><span>0%</span><span>100%</span></div>
         <div className="lab-actions">
           <button className="lab-run" type="button" onClick={() => setRunning(!running)}>
-            {running ? <Pause size={16} /> : <Play size={16} />}{running ? 'Тоқтату' : 'Жалғастыру'}
+            {running ? <Pause size={16} /> : <Play size={16} />}{running ? t('lab.pause') : t('lab.resume')}
           </button>
-          <button className="lab-reset" type="button" onClick={resetCamera}><RotateCcw size={16} /> Бастапқы көрініс</button>
+          <button className="lab-reset" type="button" onClick={resetCamera}><RotateCcw size={16} /> {t('lab.reset')}</button>
         </div>
-        <div className="lab-notice">Оқу демонстрациясы. Бұл модель нақты ұшу физикасын есептемейді.</div>
+        <div className="lab-notice">{t('lab.notice')}</div>
       </div>
     </div>
   )

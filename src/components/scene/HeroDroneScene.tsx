@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { DroneModel } from './DroneModel'
 import { useMotionPreferences } from '../../hooks/useMotionPreferences'
+import { useI18n } from '../../i18n'
 import { useIntersection } from '../../hooks/useIntersection'
 import { Rotate3D, WifiOff } from 'lucide-react'
 
@@ -79,11 +80,12 @@ function SceneContents({ active }: { active: boolean }) {
 }
 
 function Fallback() {
+  const { t } = useI18n()
   return (
-    <div className="hero-3d-fallback" role="img" aria-label="3D көрсетуді қолдамайтын құрылғыға арналған дрон белгісі">
+    <div className="hero-3d-fallback" role="img" aria-label={t('scene.fallbackAria')}>
       <div className="fallback-orbit"><Rotate3D size={84} strokeWidth={1} /></div>
-      <p>3D көрініс құрылғыңызда қолжетімсіз</p>
-      <span><WifiOff size={14} /> WebGL қолдауы қажет</span>
+      <p>{t('scene.fallback')}</p>
+      <span><WifiOff size={14} /> {t('scene.needWebgl')}</span>
     </div>
   )
 }
@@ -91,13 +93,14 @@ function Fallback() {
 export function HeroDroneScene() {
   const { ref, visible } = useIntersection<HTMLDivElement>(.05)
   const reduced = useMotionPreferences()
+  const { t } = useI18n()
   const [supported, setSupported] = useState(true)
   useEffect(() => { setSupported(canUseWebGL()) }, [])
   const active = visible && !reduced
   return (
-    <div ref={ref} className="hero-scene-wrap" aria-label="Үш дронның 3D ұшу анимациясы">
+    <div ref={ref} className="hero-scene-wrap" aria-label={t('scene.aria')}>
       {supported ? (
-        <Suspense fallback={<div className="hero-scene-loading">3D дрондар жүктелуде...</div>}>
+        <Suspense fallback={<div className="hero-scene-loading">{t('scene.loading')}</div>}>
           <Canvas dpr={[1, 1.7]} camera={{ position: [0, 2.3, 9.4], fov: 43, near: .1, far: 100 }}
             frameloop={active ? 'always' : 'demand'} gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
             style={{ background: 'transparent' }}>
@@ -106,7 +109,7 @@ export function HeroDroneScene() {
         </Suspense>
       ) : <Fallback />}
       <div className="scene-marker scene-marker-top"><span className="pulsing-dot" /> 3D FLIGHT ENVIRONMENT</div>
-      <div className="scene-marker scene-marker-bottom"><Rotate3D size={15} /> Нақты уақыттағы 3D көрініс</div>
+      <div className="scene-marker scene-marker-bottom"><Rotate3D size={15} /> {t('scene.live')}</div>
       <span className="scene-crosshair" aria-hidden="true">+</span>
     </div>
   )

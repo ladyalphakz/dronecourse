@@ -4,7 +4,6 @@ import type { ReactNode } from 'react'
 import {
   Download,
   ExternalLink,
-  FileText,
   Film,
   Box,
   NotebookPen,
@@ -26,6 +25,7 @@ import {
 
 import { ModelViewer } from './ModelViewer'
 import { ProtectedPdfViewer } from './ProtectedPdfViewer'
+import { localizeMaterial, useI18n } from '../../i18n'
 
 function materialLink(material: Material) {
   return material.path
@@ -53,34 +53,20 @@ function materialType(material: Material): string {
   return 'link'
 }
 
-function EmptyState({ name }: { name: string }) {
-  return (
-    <div className="empty-material">
-      <div className="empty-material-icon">
-        <FileText size={21} />
-      </div>
-
-      <div>
-        <strong>Оқу материалы әзірленуде</strong>
-        <p>{name} кейін осы бөлімде жарияланады.</p>
-      </div>
-    </div>
-  )
-}
-
 function SingleMaterial({
-  material
+  material: source
 }: {
   material: Material
 }) {
+  const { lang, t } = useI18n()
+  const material = localizeMaterial(source, lang)
   const url = materialLink(material)
   const type = materialType(material)
 
   if (!url) {
     return (
       <div className="invalid-material">
-        «{material.title}» материалының
-        сілтемесі көрсетілмеген.
+        {t('mat.noLink', { title: material.title })}
       </div>
     )
   }
@@ -121,7 +107,7 @@ function SingleMaterial({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Жеке ашу
+            {t('mat.openSeparate')}
             <ExternalLink size={15} />
           </a>
         </div>
@@ -133,7 +119,7 @@ function SingleMaterial({
           preload="metadata"
         >
           <source src={url} type="video/mp4" />
-          Браузер MP4 бейнесін көрсете алмады.
+          {t('mat.noMp4')}
         </video>
 
         {material.description && (
@@ -162,7 +148,7 @@ function SingleMaterial({
             target="_blank"
             rel="noopener noreferrer"
           >
-            YouTube-та ашу
+            {t('mat.openYoutube')}
             <ExternalLink size={15} />
           </a>
         </div>
@@ -203,7 +189,7 @@ function SingleMaterial({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Жеке бетте ашу
+            {t('mat.openPage')}
             <ExternalLink size={15} />
           </a>
         </div>
@@ -217,8 +203,7 @@ function SingleMaterial({
         />
 
         <div className="resource-hint">
-          Сайт iframe көрсетуге тыйым салса,
-          сыртқы сілтемені пайдаланыңыз.
+          {t('mat.iframeHint')}
         </div>
       </div>
     )
@@ -242,6 +227,7 @@ function ResourceLink({
   material: Material
   download?: boolean
 }) {
+  const { t } = useI18n()
   const Icon = download ? Download : ExternalLink
 
   return (
@@ -265,8 +251,8 @@ function ResourceLink({
         <small>
           {material.description ||
             (download
-              ? 'PPTX файлын жүктеу'
-              : 'Материалды ашу')}
+              ? t('mat.downloadPptx')
+              : t('mat.open'))}
         </small>
       </span>
 
@@ -324,13 +310,7 @@ export function MaterialSection({
             />
           ))}
         </div>
-      ) : !children ? (
-        <EmptyState name={title} />
-      ) : (
-        <p className="subtle-material-note">
-          Қосымша 3D материалдар кейін жүктеледі.
-        </p>
-      )}
+      ) : null}
     </section>
   )
 }

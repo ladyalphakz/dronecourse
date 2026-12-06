@@ -235,3 +235,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #28B8
     display: none !important;
   }
 }
+
+/* Language switcher */
+.lang-switch{display:inline-flex;border:1px solid #dcebf2;border-radius:10px;padding:3px;background:#f6fbfd;gap:2px}
+.lang-switch button{font-size:11px;font-weight:800;letter-spacing:.6px;color:#6d8396;padding:7px 10px;border-radius:7px;background:transparent;border:0;cursor:pointer;transition:background .2s,color .2s}
+.lang-switch button.active{background:#219fbf;color:#fff}
+.lang-switch button:not(.active):hover{color:#19354e}
+.header-mobile-tools{display:none;align-items:center;gap:10px}
+.site-nav .lang-switch{margin-left:-8px}
+@media(max-width:950px){.site-nav{gap:16px}}
+@media(max-width:720px){.site-nav .lang-switch{display:none}.header-mobile-tools{display:flex}}
+
+/* Practice module card */
+.lecture-card-practice{border-color:#bfe3ef;background:linear-gradient(160deg,#f2fbfe 0%,#fff 60%)}
+.lecture-card-practice .lecture-overline{color:#219fbf}
