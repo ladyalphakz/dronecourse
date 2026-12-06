@@ -264,3 +264,22 @@ a.source-item:hover{border-color:#9fd3e4;transform:translateY(-2px)}
 .source-title{flex:1}
 @media(max-width:950px){.sources-groups{grid-template-columns:1fr}}
 @media(max-width:720px){.sources-section{padding:75px 0 20px}.sources-group{padding:18px}}
+
+/* 3D lab page */
+.lab-presentation-frame{display:block;width:100%;height:min(78vh,720px);border:0;background:#fff}
+@media(max-width:720px){.lab-presentation-frame{height:70vh}}
+
+/* Keep the 5-item menu on one line on medium screens */
+.site-nav>button{white-space:nowrap}
+@media(max-width:1240px){.site-nav .nav-cta{display:none}.site-nav{gap:22px}}
+@media(max-width:1000px){.site-nav{gap:14px}.site-nav>button{font-size:12px}.brand-label small{display:none}}
+@media(max-width:900px){
+  .menu-toggle{display:flex}
+  .header-mobile-tools{display:flex}
+  .site-nav{position:absolute;left:0;right:0;top:100%;background:rgba(255,255,255,.98);border-bottom:1px solid #e4edf3;flex-direction:column;align-items:stretch;padding:16px 20px 24px;gap:3px;display:none;box-shadow:0 20px 24px -25px #234b63}
+  .site-nav.nav-open{display:flex}
+  .site-nav>button{text-align:left;padding:12px;font-size:13px}
+  .site-nav .lang-switch{display:none}
+  .site-nav .nav-cta{display:inline-flex;justify-content:space-between;margin-top:10px}
+  .brand-label small{display:block}
+}

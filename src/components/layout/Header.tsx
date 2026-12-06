@@ -6,6 +6,7 @@ import { LANGS, useI18n } from '../../i18n'
 const menu = [
   { id: 'home', key: 'nav.home' },
   { id: 'lectures', key: 'nav.lectures' },
+  { id: 'lab', key: 'nav.lab' },
   { id: 'sources', key: 'nav.sources' },
   { id: 'contact', key: 'nav.contact' },
 ] as const
@@ -17,6 +18,7 @@ export function Header() {
   const { lang, setLang, t } = useI18n()
   const go = (id: string) => {
     setOpen(false)
+    if (id === 'lab') { navigate('/lab'); return }
     if (location.pathname !== '/') {
       navigate(`/?section=${id}`)
     } else {
