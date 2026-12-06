@@ -14,8 +14,8 @@ export function LectureCard({ lecture: source, index }: { lecture: Lecture; inde
   const { lang, t } = useI18n()
   const lecture = localizeLecture(source, lang)
   const Icon = icons[lecture.icon as keyof typeof icons] || BookOpen
-  const ready = hasMaterials(lecture.materials)
   const practice = lecture.kind === 'practice'
+  const ready = hasMaterials(lecture.materials) || practice
   return (
     <motion.article initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }}
       transition={{ duration: .44, delay: (index % 5) * .065 }} className={`lecture-card ${practice ? 'lecture-card-practice' : ''}`}>
