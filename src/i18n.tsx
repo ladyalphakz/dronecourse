@@ -16,6 +16,7 @@ const kk = {
 
   'nav.home': 'Басты бет',
   'nav.lectures': 'Дәрістер',
+  'nav.sources': 'Ақпарат көздері',
   'nav.contact': 'Байланыс',
   'nav.start': 'Оқуды бастау',
   'nav.homeAria': 'IDSAI Drone Center — басты бет',
@@ -39,6 +40,12 @@ const kk = {
   'lectures.aside': '{n} модуль',
   'lectures.asideSub': 'Бір цифрлық орта',
   'lectures.note': 'Дәріс слайдтары жарияланды',
+
+  'sources.eyebrow': 'АҚПАРАТ КӨЗДЕРІ',
+  'sources.section': '02 / НОРМАТИВТІК БАЗА',
+  'sources.title1': 'Ақпарат ',
+  'sources.title2': 'көздері',
+  'sources.subtitle': 'Курс бағдарламасында көрсетілген заңдар, қағидалар және халықаралық құжаттар',
 
   'card.lecture': '{n}-ДӘРІС',
   'card.practice': 'ПРАКТИКА',
@@ -141,6 +148,7 @@ const ru: Record<Key, string> = {
 
   'nav.home': 'Главная',
   'nav.lectures': 'Лекции',
+  'nav.sources': 'Источники',
   'nav.contact': 'Контакты',
   'nav.start': 'Начать обучение',
   'nav.homeAria': 'IDSAI Drone Center — главная',
@@ -164,6 +172,12 @@ const ru: Record<Key, string> = {
   'lectures.aside': '{n} модулей',
   'lectures.asideSub': 'Единая цифровая среда',
   'lectures.note': 'Слайды лекций опубликованы',
+
+  'sources.eyebrow': 'ИСТОЧНИКИ ИНФОРМАЦИИ',
+  'sources.section': '02 / НОРМАТИВНАЯ БАЗА',
+  'sources.title1': 'Источники ',
+  'sources.title2': 'информации',
+  'sources.subtitle': 'Законы, правила и международные документы, указанные в программе курса',
 
   'card.lecture': 'ЛЕКЦИЯ {n}',
   'card.practice': 'ПРАКТИКА',

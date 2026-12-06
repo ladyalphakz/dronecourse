@@ -6,6 +6,7 @@ import { LANGS, useI18n } from '../../i18n'
 const menu = [
   { id: 'home', key: 'nav.home' },
   { id: 'lectures', key: 'nav.lectures' },
+  { id: 'sources', key: 'nav.sources' },
   { id: 'contact', key: 'nav.contact' },
 ] as const
 

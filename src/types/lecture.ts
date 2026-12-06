@@ -29,10 +29,23 @@ export type Lecture = {
   materials: MaterialGroups
   ru?: Partial<Pick<Lecture, 'title' | 'introduction' | 'topics' | 'outcomes'>>
 }
+export type SourceItem = {
+  title: string
+  url?: string
+  ru?: { title?: string; url?: string }
+}
+export type SourceGroup = {
+  title: string
+  note?: string
+  ru?: { title?: string; note?: string }
+  items: SourceItem[]
+}
 export type LectureDatabase = {
   courseTitle: string
   university: string
   contactEmail: string
   ru?: { courseTitle?: string; university?: string }
+  /** Course-wide information sources (the program's «Ақпарат көздері»). */
+  sources?: SourceGroup[]
   lectures: Lecture[]
 }
