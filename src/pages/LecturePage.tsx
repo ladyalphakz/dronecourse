@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowUpRight, BookOpen, CheckCircle2, ClipboardList, Clock3, FileText, Layers3 } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BookOpen, Clock3, FileText, Layers3 } from 'lucide-react'
 import type { LectureDatabase, MaterialGroups } from '../types/lecture'
 import { MaterialSection } from '../components/viewers/MaterialSections'
 import { hasMaterials } from '../lib/assets'
 import { localizeLecture, useI18n } from '../i18n'
+import { ExerciseList } from '../components/sim/ExerciseList'
 
 const sections: { kind: keyof MaterialGroups; title: 'sec.presentations' | 'sec.videos' | 'sec.models' | 'sec.virtualTours' | 'sec.practices' | 'sec.additional'; sub: 'sec.presentationsSub' | 'sec.videosSub' | 'sec.modelsSub' | 'sec.virtualToursSub' | 'sec.practicesSub' | 'sec.additionalSub' }[] = [
   { kind: 'presentations', title: 'sec.presentations', sub: 'sec.presentationsSub' },
@@ -23,8 +24,8 @@ export function LecturePage({ database }: { database: LectureDatabase }) {
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'auto' }) }, [id])
   if (!source) return <main className="not-found container"><h1>{t('lecture.notFound')}</h1><Link to="/?section=lectures"><ArrowLeft size={16} /> {t('lecture.backAll')}</Link></main>
   const lecture = localizeLecture(source, lang)
-  const ready = hasMaterials(lecture.materials)
   const practice = lecture.kind === 'practice'
+  const ready = hasMaterials(lecture.materials) || practice
   // Lecture pages show only the slides; the practice module shows its exercise list.
   const visible = sections.filter((s) => s.kind === 'presentations' && lecture.materials[s.kind]?.length)
   return <main className="lecture-page">
@@ -38,13 +39,10 @@ export function LecturePage({ database }: { database: LectureDatabase }) {
       <div className="lecture-hero-mark" aria-hidden="true"><div className="lecture-mark-ring"><span>{String(lecture.number).padStart(2,'0')}</span></div><small>IDSAI · DRONE CENTER</small></div>
     </div></div>
     <div className="container lecture-content-container">
-      {practice && <div className="lecture-overview-grid">
-        <section className="overview-card"><div className="overview-icon"><ClipboardList size={21}/></div><h2>{t('lecture.contentPractice')}</h2><ul className="topic-list">{lecture.topics.map((topic,i) => <li key={i}><span>{String(i+1).padStart(2,'0')}</span>{topic}</li>)}</ul></section>
-        <section className="overview-card"><div className="overview-icon"><CheckCircle2 size={21}/></div><h2>{t('lecture.outcomes')}</h2><ul className="outcome-list">{lecture.outcomes.map((outcome,i) => <li key={i}><CheckCircle2 size={17}/>{outcome}</li>)}</ul></section>
-      </div>}
       {visible.map((s) => (
         <MaterialSection key={s.kind} title={t(s.title)} subtitle={t(s.sub)} kind={s.kind} materials={lecture.materials[s.kind]} />
       ))}
+      {practice && <ExerciseList />}
       {!ready && <div className="empty-material"><div className="empty-material-icon"><Clock3 size={21} /></div><div><strong>{t('card.soon')}</strong><p>{t('lecture.empty')}</p></div></div>}
       <div className="lecture-page-end"><div><FileText size={21}/><span>{t('lecture.end')}</span></div>
         <Link to="/?section=lectures">{t('lecture.back')} <ArrowUpRight size={17}/></Link>
