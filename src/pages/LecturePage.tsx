@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, BookOpen, CheckCircle2, ClipboardList, Clock3, FileText, Layers3 } from 'lucide-react'
 import type { LectureDatabase, MaterialGroups } from '../types/lecture'
 import { MaterialSection } from '../components/viewers/MaterialSections'
-import { DroneLabPreview } from '../components/scene/DroneLabPreview'
 import { hasMaterials } from '../lib/assets'
 import { localizeLecture, useI18n } from '../i18n'
 
@@ -26,8 +25,8 @@ export function LecturePage({ database }: { database: LectureDatabase }) {
   const lecture = localizeLecture(source, lang)
   const ready = hasMaterials(lecture.materials)
   const practice = lecture.kind === 'practice'
-  const showLab = lecture.number === 1
-  const visible = sections.filter((s) => lecture.materials[s.kind]?.length || (s.kind === 'models' && showLab))
+  // Lecture pages show only the slides; the practice module shows its exercise list.
+  const visible = sections.filter((s) => s.kind === 'presentations' && lecture.materials[s.kind]?.length)
   return <main className="lecture-page">
     <div className="container lecture-breadcrumb"><Link to="/?section=lectures"><ArrowLeft size={16}/> {t('lecture.list')}</Link><span>/</span><span>{practice ? t('lecture.crumbPractice') : t('lecture.crumb', { n: String(lecture.number).padStart(2,'0') })}</span></div>
     <div className="lecture-header-area"><div className="container lecture-header-grid">
@@ -39,14 +38,12 @@ export function LecturePage({ database }: { database: LectureDatabase }) {
       <div className="lecture-hero-mark" aria-hidden="true"><div className="lecture-mark-ring"><span>{String(lecture.number).padStart(2,'0')}</span></div><small>IDSAI · DRONE CENTER</small></div>
     </div></div>
     <div className="container lecture-content-container">
-      <div className="lecture-overview-grid">
-        <section className="overview-card"><div className="overview-icon"><ClipboardList size={21}/></div><h2>{practice ? t('lecture.contentPractice') : t('lecture.content')}</h2><ul className="topic-list">{lecture.topics.map((topic,i) => <li key={i}><span>{String(i+1).padStart(2,'0')}</span>{topic}</li>)}</ul></section>
+      {practice && <div className="lecture-overview-grid">
+        <section className="overview-card"><div className="overview-icon"><ClipboardList size={21}/></div><h2>{t('lecture.contentPractice')}</h2><ul className="topic-list">{lecture.topics.map((topic,i) => <li key={i}><span>{String(i+1).padStart(2,'0')}</span>{topic}</li>)}</ul></section>
         <section className="overview-card"><div className="overview-icon"><CheckCircle2 size={21}/></div><h2>{t('lecture.outcomes')}</h2><ul className="outcome-list">{lecture.outcomes.map((outcome,i) => <li key={i}><CheckCircle2 size={17}/>{outcome}</li>)}</ul></section>
-      </div>
+      </div>}
       {visible.map((s) => (
-        <MaterialSection key={s.kind} title={t(s.title)} subtitle={t(s.sub)} kind={s.kind} materials={lecture.materials[s.kind]}>
-          {s.kind === 'models' && showLab ? <DroneLabPreview /> : undefined}
-        </MaterialSection>
+        <MaterialSection key={s.kind} title={t(s.title)} subtitle={t(s.sub)} kind={s.kind} materials={lecture.materials[s.kind]} />
       ))}
       {!ready && <div className="empty-material"><div className="empty-material-icon"><Clock3 size={21} /></div><div><strong>{t('card.soon')}</strong><p>{t('lecture.empty')}</p></div></div>}
       <div className="lecture-page-end"><div><FileText size={21}/><span>{t('lecture.end')}</span></div>

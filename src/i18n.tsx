@@ -16,6 +16,8 @@ const kk = {
 
   'nav.home': 'Басты бет',
   'nav.lectures': 'Дәрістер',
+  'nav.lab': '3D зертхана',
+  'nav.sources': 'Ақпарат көздері',
   'nav.contact': 'Байланыс',
   'nav.start': 'Оқуды бастау',
   'nav.homeAria': 'IDSAI Drone Center — басты бет',
@@ -39,6 +41,12 @@ const kk = {
   'lectures.aside': '{n} модуль',
   'lectures.asideSub': 'Бір цифрлық орта',
   'lectures.note': 'Дәріс слайдтары жарияланды',
+
+  'sources.eyebrow': 'АҚПАРАТ КӨЗДЕРІ',
+  'sources.section': '02 / НОРМАТИВТІК БАЗА',
+  'sources.title1': 'Ақпарат ',
+  'sources.title2': 'көздері',
+  'sources.subtitle': 'Курс бағдарламасында көрсетілген заңдар, қағидалар және халықаралық құжаттар',
 
   'card.lecture': '{n}-ДӘРІС',
   'card.practice': 'ПРАКТИКА',
@@ -117,6 +125,13 @@ const kk = {
   'lab.reset': 'Бастапқы көрініс',
   'lab.notice': 'Оқу демонстрациясы. Бұл модель нақты ұшу физикасын есептемейді.',
 
+  'lab.page.eyebrow': 'ИНТЕРАКТИВТІ МАТЕРИАЛДАР',
+  'lab.page.intro': 'Дронның құрылысын 3D модельде зерттеңіз, ал интерактивті презентациядан дрон түрлері, негізгі бөліктері және қолданылу салалары туралы біліңіз.',
+  'lab.page.presTitle': 'Интерактивті 3D презентация',
+  'lab.page.presSub': 'Дрон түрлері, құрылымы және ПАЖ-дың қолданылуы',
+  'lab.page.presName': 'ПАЖ туралы кіріспе — 3D презентация',
+  'lab.page.fullscreen': 'Толық экранда ашу',
+
   'model.error': '3D модель ашылмады',
   'model.errorHint': 'Файлдың жолын және GLB/GLTF форматын тексеріңіз.',
   'model.resetCamera': 'Камераны қалпына келтіру',
@@ -141,6 +156,8 @@ const ru: Record<Key, string> = {
 
   'nav.home': 'Главная',
   'nav.lectures': 'Лекции',
+  'nav.lab': '3D-лаборатория',
+  'nav.sources': 'Источники',
   'nav.contact': 'Контакты',
   'nav.start': 'Начать обучение',
   'nav.homeAria': 'IDSAI Drone Center — главная',
@@ -164,6 +181,12 @@ const ru: Record<Key, string> = {
   'lectures.aside': '{n} модулей',
   'lectures.asideSub': 'Единая цифровая среда',
   'lectures.note': 'Слайды лекций опубликованы',
+
+  'sources.eyebrow': 'ИСТОЧНИКИ ИНФОРМАЦИИ',
+  'sources.section': '02 / НОРМАТИВНАЯ БАЗА',
+  'sources.title1': 'Источники ',
+  'sources.title2': 'информации',
+  'sources.subtitle': 'Законы, правила и международные документы, указанные в программе курса',
 
   'card.lecture': 'ЛЕКЦИЯ {n}',
   'card.practice': 'ПРАКТИКА',
@@ -241,6 +264,13 @@ const ru: Record<Key, string> = {
   'lab.resume': 'Продолжить',
   'lab.reset': 'Исходный вид',
   'lab.notice': 'Учебная демонстрация. Эта модель не рассчитывает реальную физику полета.',
+
+  'lab.page.eyebrow': 'ИНТЕРАКТИВНЫЕ МАТЕРИАЛЫ',
+  'lab.page.intro': 'Изучите устройство дрона на 3D-модели, а в интерактивной презентации узнайте о типах дронов, основных компонентах и сферах применения.',
+  'lab.page.presTitle': 'Интерактивная 3D-презентация',
+  'lab.page.presSub': 'Типы дронов, устройство и применение БАС (на казахском языке)',
+  'lab.page.presName': 'Введение в БАС — 3D-презентация',
+  'lab.page.fullscreen': 'Открыть на весь экран',
 
   'model.error': 'Не удалось открыть 3D-модель',
   'model.errorHint': 'Проверьте путь к файлу и формат GLB/GLTF.',

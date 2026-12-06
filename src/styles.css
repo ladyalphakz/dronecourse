@@ -249,3 +249,37 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #28B8
 /* Practice module card */
 .lecture-card-practice{border-color:#bfe3ef;background:linear-gradient(160deg,#f2fbfe 0%,#fff 60%)}
 .lecture-card-practice .lecture-overline{color:#219fbf}
+
+/* Information sources section */
+.sources-section{background:#fff;padding:110px 0 30px}
+.sources-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.sources-group{border:1px solid #e3ecf3;border-radius:18px;padding:26px;background:#fbfdfe}
+.sources-group h3{font-size:17px;font-weight:800;color:#19354e;margin:0 0 6px}
+.sources-note{font-size:12px;color:#7d93a4;margin:0 0 16px}
+.sources-group ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.source-item{display:flex;align-items:center;gap:14px;padding:13px 15px;background:#fff;border:1px solid #e1edf3;border-radius:12px;color:#29475e;font-size:13px;line-height:1.5;transition:border-color .2s,transform .2s}
+a.source-item:hover{border-color:#9fd3e4;transform:translateY(-2px)}
+.source-item svg{flex:none;color:#2aa3c4}
+.source-num{flex:none;font-size:11px;font-weight:800;color:#b2c7d6;letter-spacing:1px}
+.source-title{flex:1}
+@media(max-width:950px){.sources-groups{grid-template-columns:1fr}}
+@media(max-width:720px){.sources-section{padding:75px 0 20px}.sources-group{padding:18px}}
+
+/* 3D lab page */
+.lab-presentation-frame{display:block;width:100%;height:min(78vh,720px);border:0;background:#fff}
+@media(max-width:720px){.lab-presentation-frame{height:70vh}}
+
+/* Keep the 5-item menu on one line on medium screens */
+.site-nav>button{white-space:nowrap}
+@media(max-width:1240px){.site-nav .nav-cta{display:none}.site-nav{gap:22px}}
+@media(max-width:1000px){.site-nav{gap:14px}.site-nav>button{font-size:12px}.brand-label small{display:none}}
+@media(max-width:900px){
+  .menu-toggle{display:flex}
+  .header-mobile-tools{display:flex}
+  .site-nav{position:absolute;left:0;right:0;top:100%;background:rgba(255,255,255,.98);border-bottom:1px solid #e4edf3;flex-direction:column;align-items:stretch;padding:16px 20px 24px;gap:3px;display:none;box-shadow:0 20px 24px -25px #234b63}
+  .site-nav.nav-open{display:flex}
+  .site-nav>button{text-align:left;padding:12px;font-size:13px}
+  .site-nav .lang-switch{display:none}
+  .site-nav .nav-cta{display:inline-flex;justify-content:space-between;margin-top:10px}
+  .brand-label small{display:block}
+}

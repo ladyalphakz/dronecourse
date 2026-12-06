@@ -6,6 +6,7 @@ import type { LectureDatabase } from '../types/lecture'
 import { HeroDroneScene } from '../components/scene/HeroDroneScene'
 import { LectureCard } from '../components/lectures/LectureCard'
 import { localizeDatabase, useI18n } from '../i18n'
+import { SourcesSection } from '../components/sources/SourcesSection'
 
 export function HomePage({ database }: { database: LectureDatabase }) {
   const location = useLocation()
@@ -14,7 +15,7 @@ export function HomePage({ database }: { database: LectureDatabase }) {
   const count = database.lectures.length
   useEffect(() => {
     const section = new URLSearchParams(location.search).get('section')
-    if (section && ['home', 'lectures', 'contact'].includes(section)) {
+    if (section && ['home', 'lectures', 'sources', 'contact'].includes(section)) {
       const raf = requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' }))
       return () => cancelAnimationFrame(raf)
     }
@@ -56,6 +57,8 @@ export function HomePage({ database }: { database: LectureDatabase }) {
         <div className="lectures-bottom-note"><span><span className="note-dot"/> {t('lectures.note')}</span><span>2026 / IDSAI DRONE CENTER <ArrowRight size={16}/></span></div>
       </div>
     </section>
+
+    {database.sources?.length ? <SourcesSection groups={database.sources} /> : null}
 
     <section id="contact" className="about-section">
       <div className="container about-grid">
