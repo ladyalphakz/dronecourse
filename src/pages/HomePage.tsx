@@ -31,7 +31,6 @@ export function HomePage({ database }: { database: LectureDatabase }) {
           <div className="hero-kicker"><span className="kicker-icon"><GraduationCap size={15} /></span>{t('hero.kicker', { n: count })}</div>
           <h1><span>IDSAI</span><br/><span className="heading-accent">Drone Center</span><span className="heading-period">.</span></h1>
           <h2>{t('hero.course')}</h2>
-          <p>{t('hero.text')}</p>
           <div className="hero-actions"><button className="primary-button" type="button" onClick={() => go('lectures')}>{t('hero.cta')} <ArrowUpRight size={19} /></button>
             <span className="hero-microcopy"><span className="micro-icon"><Layers3 size={17}/></span> {t('hero.modules', { n: count })}</span>
           </div>

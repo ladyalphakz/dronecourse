@@ -46,9 +46,6 @@ export function DroneLabPreview() {
         <div className="lab-viewport-caption"><Move3D size={14} /> {t('lab.drag')}</div>
       </div>
       <div className="lab-sidebar">
-        <div className="lab-sidebar-kicker">{t('lab.kicker')}</div>
-        <h3>{t('lab.title')}</h3>
-        <p>{t('lab.text')}</p>
         <div className="lab-param-header"><span><Gauge size={17} /> {t('lab.speed')}</span><strong>{rotorSpeed}%</strong></div>
         <input aria-label={t('lab.speedAria')} className="lab-range" type="range" min="0" max="100"
           value={rotorSpeed} onChange={(event) => setRotorSpeed(Number(event.target.value))} />
